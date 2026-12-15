@@ -3,7 +3,7 @@ FROM node:22-slim
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install --legacy-peer-deps && npm rebuild lightningcss || true
+RUN npm install --legacy-peer-deps --include=optional && npm install --no-save --legacy-peer-deps lightningcss
 
 COPY . .
 RUN npm run build
