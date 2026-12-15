@@ -6,7 +6,7 @@ COPY package*.json ./
 RUN npm install --legacy-peer-deps && npm install --no-save --no-audit --no-fund --legacy-peer-deps lightningcss-linux-x64-gnu
 
 COPY . .
-RUN npm run build
+RUN npx vite build && npx esbuild server.ts --bundle --platform=node --format=esm --external:@vitejs/devtools/config --external:vite --outfile=dist/server.js
 
 ENV NODE_ENV=production
 ENV PORT=3000
